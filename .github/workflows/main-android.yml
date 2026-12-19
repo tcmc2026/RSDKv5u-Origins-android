@@ -41,8 +41,9 @@ jobs:
         run: |
           rm -rf dependencies/android/libogg dependencies/android/libtheora
           mkdir -p dependencies/android
-                    git clone --depth 1 --branch v1.3.5 https://github.com dependencies/android/libogg
-          git clone --depth 1 https://github.com dependencies/android/libtheora
+          GH="https:/""/github.com"
+          git clone --depth 1 --branch v1.3.5 "$GH/xiph/ogg.git" dependencies/android/libogg
+          git clone --depth 1 "$GH/xiph/theora.git" dependencies/android/libtheora
 
       - name: Create symbolic links in android/app/jni
         run: |
